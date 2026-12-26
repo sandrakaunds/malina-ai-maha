@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#F1E5FF"/>
+  <path d="M5 25 L31 12 L58 25 L32 39 Z" fill="#7134B5"/>
+  <path d="M16 31 V42 Q32 53 48 42 V31 L32 40 Z" fill="#A879E8"/>
+  <path d="M56 26 V43" stroke="#7134B5" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="56" cy="47" r="3" fill="#E9A52D"/>
+  <text x="34" y="57" font-size="19" text-anchor="middle">🐝</text>
+</svg>

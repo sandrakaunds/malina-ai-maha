@@ -1,0 +1,196 @@
+﻿import React, { useState } from "react";
+import {
+  GraduationCap, Brain, ClipboardCheck, MessageCircle,
+  ChartNoAxesCombined, Users, Award, ShoppingCart,
+  ChevronRight, Menu, X, Video, Languages
+} from "lucide-react";
+import "./styles/App.css";
+
+export default function App() {
+  const [standard, setStandard] = useState(1);
+  const [medium, setMedium] = useState("English");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const features = [
+    { icon: Brain, label: "AI Lessons" },
+    { icon: ClipboardCheck, label: "Practice & Quizzes" },
+    { icon: MessageCircle, label: "Homework Help" },
+    { icon: ChartNoAxesCombined, label: "Progress Tracking" },
+    { icon: Users, label: "Personalized Learning" },
+    { icon: Award, label: "Certificates" }
+  ];
+
+  return (
+    <div className="malina-page" id="home">
+
+      <header className="topbar">
+        <a className="logo" href="#home">
+          <span className="logo-icon"><GraduationCap /><span className="logo-bee">🐝</span></span>
+          <span>
+            <strong>Malina AI</strong>
+            <small>AI Virtual Teacher</small>
+          </span>
+        </a>
+
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+
+        <nav className={menuOpen ? "navigation show" : "navigation"}>
+          <a className="active" href="#home">Home</a>
+          <a href="#classroom">AI Classroom</a>
+          <a href="#courses">Courses</a>
+          <a href="#tuition">Tuition Teacher</a>
+          <a href="#membership">Membership</a>
+          <a href="#webinar">About</a>
+        </nav>
+
+        <div className="header-right">
+          <button className="language-button">
+            <Languages size={14} /> EN | मराठी
+          </button>
+          <button className="login-button">Login</button>
+          <button className="register-button">Register</button>
+        </div>
+      </header>
+
+      <main className="main-content">
+
+        <section className="hero-panel">
+
+          <div className="teacher-photo">
+            <img
+              src="/malina-avatar/malina-hero.png"
+              alt="Malina AI Teacher"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+                e.currentTarget.parentElement.classList.add("no-photo");
+              }}
+            />
+            <span className="teacher-fallback">👩🏻‍🏫</span>
+          </div>
+
+          <div className="welcome-content">
+            <span className="welcome-cap"><GraduationCap size={25} /></span>
+            <h1>Learn with<br /><span>Malina AI</span></h1>
+            <h2>Your AI Virtual Teacher</h2>
+            <p>For a Smarter Learning Journey</p>
+          </div>
+
+          <div className="medium-options">
+            <button
+              className={`medium-card english ${medium === "English" ? "chosen" : ""}`}
+              onClick={() => setMedium("English")}
+            >
+              <span className="book-art">📚</span>
+              <strong>English</strong>
+              <span className="circle-arrow"><ChevronRight /></span>
+            </button>
+
+            <button
+              className={`medium-card marathi ${medium === "Marathi" ? "chosen" : ""}`}
+              onClick={() => setMedium("Marathi")}
+            >
+              <span className="book-art">📖</span>
+              <strong>Marathi</strong>
+              <span className="circle-arrow"><ChevronRight /></span>
+            </button>
+          </div>
+
+        </section>
+
+        <section className="standards-bar" id="courses">
+          <div className="standards-title">
+            <GraduationCap />
+            <strong>Standards</strong>
+          </div>
+
+          <div className="standards-list">
+            {Array.from({ length: 10 }, (_, i) => i + 1).map((number) => (
+              <button
+                key={number}
+                className={`standard standard-${number} ${standard === number ? "selected" : ""}`}
+                onClick={() => setStandard(number)}
+              >
+                {number}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="dashboard-cards">
+
+          <article className="dashboard-card classroom" id="classroom">
+            <div className="dashboard-card-heading">
+              <span><Brain size={16} /> AI Classroom</span>
+              <span className="card-dots">● ●</span>
+            </div>
+
+            <div className="classroom-preview">
+              <div className="mini-teacher">👩🏻‍🏫</div>
+              <div className="whiteboard">
+                <span>△</span>
+                <span>A + B = ?</span>
+                <small>Interactive Whiteboard</small>
+              </div>
+              <div className="drawing-tools">✏️　🖊️　📐</div>
+            </div>
+
+            <button className="card-action">
+              Explore Classroom <ChevronRight size={15} />
+            </button>
+          </article>
+
+          <article className="dashboard-card membership" id="membership">
+            <div className="membership-icon">👑</div>
+            <h3>Monthly<br />Membership</h3>
+            <div className="membership-price">₹550</div>
+            <p>Complete Learning Access</p>
+            <button className="card-action">
+              Get Membership <ChevronRight size={15} />
+            </button>
+          </article>
+
+          <article className="dashboard-card tuition" id="tuition">
+            <div className="tuition-illustration">🤖</div>
+            <h3>AI Tuition<br />Teacher</h3>
+            <p>Personalised AI Tuition</p>
+            <button className="card-action">
+              <ShoppingCart size={14} /> Purchase Now
+            </button>
+            <small className="separate-label">Separate purchase</small>
+          </article>
+
+        </section>
+
+        <section className="features-bar">
+          {features.map(({ icon: Icon, label }) => (
+            <div className="feature-item" key={label}>
+              <Icon />
+              <span>{label}</span>
+            </div>
+          ))}
+        </section>
+
+        <section className="webinar-strip" id="webinar">
+          <div>
+            <Video size={18} />
+            <strong>Malina AI Learning Webinar</strong>
+            <span>Every second Sunday · 5:50 PM IST · ₹55 registration</span>
+          </div>
+          <button>
+            Register Now <ChevronRight size={15} />
+          </button>
+        </section>
+
+      </main>
+
+      <footer className="page-footer">
+        <span className="footer-brand"><GraduationCap size={20} /> 🐝 Malina AI</span>
+        <small>Powered by BeeHub1 Technology</small>
+      </footer>
+
+    </div>
+  );
+}
+
